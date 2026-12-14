@@ -166,6 +166,35 @@
   (should (equal "https://gitlab.com/user/repo/-/blob/abc123/file.txt"
                  (git-link-gitlab "https://gitlab.com" "user/repo" "file.txt" nil "abc123" nil nil))))
 
+(ert-deftest git-link-gitee ()
+  "Test git-link-gitee function."
+  ;; Basic file link with branch
+  (should (equal "https://gitee.com/user/repo/blob/master/file.txt"
+                 (git-link-gitee "https://gitee.com" "user/repo" "file.txt" "master" "abc123" nil nil)))
+
+  ;; File link with single line number
+  (should (equal "https://gitee.com/user/repo/blob/master/file.txt#L10"
+                 (git-link-gitee "https://gitee.com" "user/repo" "file.txt" "master" "abc123" 10 nil)))
+
+  ;; File link with line range.  Gitee uses #Lstart-end, not #Lstart-Lend.
+  (should (equal "https://gitee.com/user/repo/blob/master/file.txt#L10-20"
+                 (git-link-gitee "https://gitee.com" "user/repo" "file.txt" "master" "abc123" 10 20)))
+
+  ;; File link with commit instead of branch
+  (should (equal "https://gitee.com/user/repo/blob/abc123/file.txt"
+                 (git-link-gitee "https://gitee.com" "user/repo" "file.txt" nil "abc123" nil nil)))
+
+  ;; Rendered files stay on the blob URL; Gitee has no ?plain=1.
+  (should (equal "https://gitee.com/user/repo/blob/master/README.md#L3"
+                 (git-link-gitee "https://gitee.com" "user/repo" "README.md" "master" "abc123" 3 nil)))
+
+  (should (eq 'git-link-gitee
+              (git-link--handler git-link-remote-alist "gitee.com")))
+  (should (eq 'git-link-commit-github
+              (git-link--handler git-link-commit-remote-alist "e.gitee.com")))
+  (should (eq 'git-link-homepage-github
+              (git-link--handler git-link-homepage-remote-alist "gitee.example.com"))))
+
 (ert-deftest git-link-codeberg ()
   "Test git-link-codeberg function."
   ;; Basic file link with branch

@@ -248,6 +248,7 @@ See its docs."
   '(("git.sr.ht" git-link-sourcehut)
     ("codeberg.org" git-link-codeberg)
     ("github" git-link-github)
+    ("gitee" git-link-gitee)
     ("bitbucket" git-link-bitbucket)
     ("gitorious" git-link-gitorious)
     ("gitlab" git-link-gitlab)
@@ -271,6 +272,7 @@ As an example, \"gitlab\" will match with both \"gitlab.com\" and
   '(("git.sr.ht" git-link-commit-github)
     ("codeberg.org" git-link-commit-codeberg)
     ("github" git-link-commit-github)
+    ("gitee" git-link-commit-github)
     ("bitbucket" git-link-commit-bitbucket)
     ("gitorious" git-link-commit-gitorious)
     ("gitlab" git-link-commit-gitlab)
@@ -294,6 +296,7 @@ As an example, \"gitlab\" will match with both \"gitlab.com\" and
   '(("git.sr.ht" git-link-homepage-github)
     ("codeberg.org" git-link-homepage-codeberg)
     ("github" git-link-homepage-github)
+    ("gitee" git-link-homepage-github)
     ("bitbucket" git-link-homepage-github)
     ("gitorious" git-link-homepage-github)
     ("gitlab" git-link-homepage-github)
@@ -655,6 +658,19 @@ is prepended to it."
                     (concat (if (git-link--should-render-plain filename) "?plain=1#" "#")
                             (if end
                                 (format "L%s-L%s" start end)
+                              (format "L%s" start)))))))
+
+;; Gitee ranges are #Lstart-end.  Rendered files have no ?plain=1.
+(defun git-link-gitee (hostname dirname filename branch commit start end)
+  (format "%s/%s/blob/%s/%s"
+          hostname
+          dirname
+          (or branch commit)
+          (concat filename
+                  (when start
+                    (concat "#"
+                            (if end
+                                (format "L%s-%s" start end)
                               (format "L%s" start)))))))
 
 (defun git-link-googlesource (hostname dirname filename branch commit start _end)
