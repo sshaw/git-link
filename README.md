@@ -94,6 +94,7 @@ Name of the remote branch to link to.
 * [GitHub](http://github.com)
 * [GitLab](https://gitlab.com)
 * [Gitea](https://about.gitea.com/)
+* [Gitee](https://gitee.com)
 * [Gitorious](http://gitorious.org)
 * [GoogleSource](https://googlesource.com)
 * [Savannah](https://git.savannah.gnu.org/cgit)

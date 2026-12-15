@@ -166,6 +166,15 @@
   (should (equal "https://gitlab.com/user/repo/-/blob/abc123/file.txt"
                  (git-link-gitlab "https://gitlab.com" "user/repo" "file.txt" nil "abc123" nil nil))))
 
+(ert-deftest git-link-gitee ()
+  "Test that Gitee hosts use the GitHub handlers."
+  (should (eq 'git-link-github
+              (git-link--handler git-link-remote-alist "gitee.com")))
+  (should (eq 'git-link-commit-github
+              (git-link--handler git-link-commit-remote-alist "e.gitee.com")))
+  (should (eq 'git-link-homepage-github
+              (git-link--handler git-link-homepage-remote-alist "gitee.example.com"))))
+
 (ert-deftest git-link-codeberg ()
   "Test git-link-codeberg function."
   ;; Basic file link with branch
