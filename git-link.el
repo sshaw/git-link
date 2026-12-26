@@ -1,8 +1,8 @@
 ;;; git-link.el --- Get the GitHub/Bitbucket/GitLab URL for a buffer location -*- lexical-binding: t -*-
 
-;; Copyright (C) 2013-2026 Skye Shaw and others
+;; Copyright (C) 2013-2027 Skye Shaw and others
 ;; Author: Skye Shaw <skye.shaw@gmail.com>
-;; Version: 0.11.0
+;; Version: 0.12.0
 ;; Keywords: git, vc, github, bitbucket, gitlab, sourcehut, aws, azure, convenience
 ;; URL: http://github.com/sshaw/git-link
 ;; Package-Requires: ((emacs "24.3"))
@@ -35,6 +35,12 @@
 
 ;;; Change Log:
 
+;; 2026-12-26 - v0.12.0
+;; * Add: support for Gitee (Issue #156, thanks Misaka)
+;; * Fix: custom variable type attributes and byte-compile warnings (Issue #155, thanks Shohei Yoshida)
+;; * Fix: use user-error and abort early on errors (Issues #45 and #154, thanks wouter bolsterlee)
+;; * Fix: parsing of git log output when log.showSignature is enabled (Issue #153, thanks Bo Lin)
+;;
 ;; 2026-04-29 - v0.11.0
 ;; * Add: forge.fedoraproject.org as a codeberg instance (Issue #150, thanks Jakub Kadlcik)
 ;; * Add: magit-buffer-revision fallback when using git-link-commit in magit revision buffer (Thanks Jakub Kadlcik)
